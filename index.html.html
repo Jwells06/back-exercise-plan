@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back-Friendly Exercise Plan — Lumbar Disc Bulge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --border: #E4E0D8;
+    --text: #1A1816;
+    --muted: #6B6760;
+    --hint: #A8A49E;
+    --accent: #2D6A4F;
+    --accent-light: #E8F3EE;
+    --accent-mid: #52B788;
+    --warn: #7C4A1E;
+    --warn-bg: #FDF0E6;
+    --warn-border: #F0C08A;
+    --danger: #8B1A1A;
+    --danger-bg: #FDF1F1;
+    --danger-border: #F0AAAA;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.75rem;
+  }
+  header h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  header h1 em {
+    font-style: italic;
+    opacity: 0.85;
+  }
+  header p {
+    font-size: 14px;
+    opacity: 0.8;
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+  }
+  .disclaimer {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 12px;
+    opacity: 0.9;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav a {
+    display: inline-block;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  section { margin-bottom: 3.5rem; }
+  section:target { scroll-margin-top: 60px; }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header .phase-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+  }
+  .section-header h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  /* ── ALERTS ── */
+  .alert {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .alert-warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn);
+  }
+  .alert svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DAY LABEL ── */
+  .day-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .day-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXERCISE CARD ── */
+  .ex-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .ex-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .ex-header {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 0;
+    cursor: pointer;
+    align-items: stretch;
+    min-height: 90px;
+  }
+
+  .ex-img-wrap {
+    width: 100px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--bg);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+  .ex-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .ex-card:hover .ex-img-wrap img { transform: scale(1.04); }
+
+  .ex-meta {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .ex-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .ex-target {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .ex-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .badge-green { background: var(--accent-light); color: var(--accent); }
+  .badge-sets { background: #F0EEE9; color: var(--muted); }
+
+  .ex-toggle {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 56px;
+  }
+  .ex-toggle svg {
+    transition: transform 0.25s;
+    color: var(--hint);
+  }
+  .ex-toggle span {
+    font-size: 10px;
+    color: var(--hint);
+    letter-spacing: 0.04em;
+  }
+  .ex-card.open .ex-toggle svg { transform: rotate(180deg); }
+
+  /* ── EXERCISE BODY ── */
+  .ex-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .ex-card.open .ex-body { display: block; }
+
+  .ex-body-inner {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+  }
+  @media (max-width: 640px) {
+    .ex-body-inner { grid-template-columns: 1fr; }
+    .ex-body-image { order: -1; }
+  }
+
+  .ex-body-content { padding: 18px 20px; }
+  .ex-body-image {
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ex-body-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .steps-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .steps {
+    list-style: none;
+    margin-bottom: 14px;
+  }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li .num {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .ex-tip {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent-mid);
+    padding: 10px 14px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 12px;
+    color: var(--accent);
+    line-height: 1.55;
+  }
+  .ex-tip strong { font-weight: 600; }
+
+  /* ── AVOID SECTION ── */
+  .avoid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .avoid-card {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .avoid-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--danger);
+    margin-bottom: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .avoid-card p {
+    font-size: 12px;
+    color: #9B3333;
+    line-height: 1.5;
+  }
+
+  /* ── RULES SECTION ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+  .rule-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .rule-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .rule-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── PHASE PROGRESS ── */
+  .phase-progress {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .phase-step {
+    flex: 1;
+    padding: 12px 10px;
+    text-align: center;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .phase-step:last-child { border-right: none; }
+  .phase-step.current {
+    background: var(--accent);
+    color: #fff;
+  }
+  .phase-step .ps-week { font-size: 10px; opacity: 0.7; display: block; margin-bottom: 2px; }
+  .phase-step .ps-name { font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .ex-header { grid-template-columns: 80px 1fr auto; }
+    .ex-img-wrap { width: 80px; }
+    header { padding: 2rem 1rem 1.5rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    nav a { padding: 12px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Personalised rehabilitation programme</p>
+  <h1>Back-Friendly<br><em>Exercise Plan</em></h1>
+  <p>A structured 3-phase programme designed for lumbar disc bulge — keeping you active, fit, and building strength without aggravating your injury.</p>
+  <div class="disclaimer">
+    ⚠️ Always consult a physiotherapist or sports medicine doctor before starting. Stop any exercise that causes sharp pain, shooting leg pain, or numbness.
+  </div>
+</header>
+
+<nav>
+  <a href="#phase1">Phase 1</a>
+  <a href="#phase2">Phase 2</a>
+  <a href="#phase3">Phase 3</a>
+  <a href="#avoid">Avoid</a>
+  <a href="#rules">Key Rules</a>
+</nav>
+
+<main>
+
+  <!-- PHASE OVERVIEW -->
+  <div class="phase-progress">
+    <div class="phase-step current">
+      <span class="ps-week">Weeks 1–3</span>
+      <span class="ps-name">Foundation</span>
+    </div>
+    <div class="phase-step">
+      <span class="ps-week">Weeks 4–8</span>
+      <span class="ps-name">Build</span>
+    </div>
+    <div class="phase-step">
+      <span class="ps-week">Week 9+</span>
+      <span class="ps-name">Maintain</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PHASE 1
+  ══════════════════════════════════════ -->
+  <section id="phase1">
+    <div class="section-header">
+      <span class="phase-tag">Phase 1 — Weeks 1 to 3</span>
+      <h2>Foundation &amp; Stability</h2>
+      <p>No spinal loading yet. The goal is to rebuild the deep stabilising muscles that protect your disc. These exercises look simple — they're doing serious rehab work.</p>
+    </div>
+
+    <div class="alert alert-warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Keep discomfort at 2/10 or below throughout. Any sharp, shooting, or leg pain means stop immediately and rest. A mild dull ache is usually acceptable.</span>
+    </div>
+
+    <div class="day-label">Monday &amp; Thursday — Core &amp; Stability</div>
+
+    <!-- Dead Bug -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&q=80" alt="Person lying on mat doing core exercise" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Dead Bug</span>
+          <span class="ex-target">Deep core (transverse abdominis) &amp; lower back stabilisers</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Core rehab</span>
+            <span class="badge badge-sets">3 × 8 each side</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Lie flat on your back on a mat. Bend both knees and lift both feet off the floor — knees at 90°, shins parallel to the ceiling. Raise both arms straight up toward the ceiling.</span></li>
+              <li><span class="num">2</span><span>Slowly lower your right arm back toward the floor above your head, while at the same time straightening and lowering your left leg toward the floor.</span></li>
+              <li><span class="num">3</span><span>Keep your lower back pressed flat into the mat the entire time — do not let it arch up. This is the key point of the exercise.</span></li>
+              <li><span class="num">4</span><span>Bring both limbs back to start. Repeat on the opposite side (left arm, right leg). That's one rep each side.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Go slow — 3 to 4 seconds down, 3 to 4 seconds back. Speed completely defeats the purpose of this exercise. Think of it as retraining your deep core to "switch on."</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80" alt="Core stability exercise demonstration" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bird Dog -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1616803689943-5601631c7fec?w=200&q=80" alt="Person on all fours doing bird-dog exercise" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Bird-Dog</span>
+          <span class="ex-target">Lower back stabilisers, glutes, deep core</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Core rehab</span>
+            <span class="badge badge-sets">3 × 10 each side</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Start on all fours — hands directly under shoulders, knees under hips. Back flat like a table, not sagging or arched.</span></li>
+              <li><span class="num">2</span><span>Brace your stomach gently, then slowly extend your right arm straight forward and your left leg straight back simultaneously.</span></li>
+              <li><span class="num">3</span><span>Hold for 2 seconds at the top. Your hips should stay perfectly level — don't let one hip drop or rotate.</span></li>
+              <li><span class="num">4</span><span>Slowly return both limbs to the floor. Then switch sides (left arm, right leg). That's one rep.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Balance a water bottle on your lower back — if it falls off, you're rotating your hips too much. The movement should feel controlled and stable, not wobbly.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=400&q=80" alt="Balance and stability training" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glute Bridge -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=200&q=80" alt="Person doing glute bridge on mat" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Glute Bridge</span>
+          <span class="ex-target">Glutes, hamstrings — strong glutes protect the lower spine</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Spine protector</span>
+            <span class="badge badge-sets">3 × 15</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Lie on your back, knees bent, feet flat on the floor hip-width apart. Arms resting by your sides, palms down.</span></li>
+              <li><span class="num">2</span><span>Squeeze your glutes (bum muscles) firmly and push through your heels to lift your hips off the floor.</span></li>
+              <li><span class="num">3</span><span>Rise until your body forms a straight line from shoulders to knees. Squeeze hard at the top for 1 to 2 seconds.</span></li>
+              <li><span class="num">4</span><span>Slowly lower back down with control. Don't let your hips crash to the floor — take 2 to 3 seconds on the way down.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Focus on squeezing the glutes, not pushing with your lower back. If you feel your lower back working harder than your bum, move your feet slightly further away from your body.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=400&q=80" alt="Floor exercise mat workout" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clamshell -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1602192509154-0b900ee1f851?w=200&q=80" alt="Side-lying exercise on mat" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Side-Lying Clamshell</span>
+          <span class="ex-target">Glute medius — stabilises the pelvis and hips</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Hip stability</span>
+            <span class="badge badge-sets">3 × 15 each side</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Lie on your side with your hips stacked on top of each other, knees bent at roughly 45°, feet together. Rest your head on your bottom arm.</span></li>
+              <li><span class="num">2</span><span>Keeping your feet touching, slowly rotate your top knee upward like a clamshell opening. Go as far as you can without your pelvis rolling backward.</span></li>
+              <li><span class="num">3</span><span>Hold for 1 second at the top, feeling the squeeze in your outer hip, then slowly lower back down.</span></li>
+              <li><span class="num">4</span><span>Complete all reps on one side, then flip over and repeat on the other side.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Place your top hand on your hip to detect if your pelvis is rolling — it shouldn't move. The movement is small but very effective for building hip stability that supports your spine.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="Stretching and mobility exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cat-Cow -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=200&q=80" alt="Person doing yoga stretch on mat" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Cat-Cow Stretch</span>
+          <span class="ex-target">Spinal mobility — reduces disc pressure &amp; morning stiffness</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Disc care</span>
+            <span class="badge badge-sets">2 × 10 slow breaths</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Start on all fours — hands under shoulders, knees under hips.</span></li>
+              <li><span class="num">2</span><span>CAT: Breathe out and round your entire spine upward — tuck your chin to your chest and tuck your tailbone under. Like a scared cat arching its back.</span></li>
+              <li><span class="num">3</span><span>COW: Breathe in and let your belly drop toward the floor. Gently lift your head and tailbone. Your spine dips like a cow's back.</span></li>
+              <li><span class="num">4</span><span>Flow smoothly and slowly between the two. Only go as far as feels comfortable — never force the range.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> This is one of the best ways to begin and end every session. It gently pumps fluid through the disc and relieves stiffness. Never rush this — slow, breath-led movement is what makes it effective.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=400&q=80" alt="Yoga cat-cow movement" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Tuesday &amp; Friday — Low-Impact Cardio</div>
+
+    <!-- Walking -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=200&q=80" alt="Person walking outdoors on a path" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Walking (Flat Ground)</span>
+          <span class="ex-target">Cardiovascular fitness, gentle spinal movement, reduces inflammation</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Best for disc health</span>
+            <span class="badge badge-sets">20–30 minutes</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Walk at a comfortable, steady pace — not a slow stroll, but not a power walk. Aim for slightly elevated breathing where you can still hold a conversation.</span></li>
+              <li><span class="num">2</span><span>Stand tall — imagine a string pulling the top of your head upward. Avoid hunching your shoulders forward.</span></li>
+              <li><span class="num">3</span><span>Avoid steep hills or very uneven terrain in Phase 1. Flat paths or a treadmill are ideal.</span></li>
+              <li><span class="num">4</span><span>If your back aches during walking, reduce the time and try again the next day. Build up by 5 minutes each week.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Walking is genuinely therapeutic for disc issues — it pumps nutrients into the disc and reduces inflammation. Don't dismiss it because it feels "too easy." It's doing real healing work.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Outdoor walking exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stationary Bike -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1520877880798-5ee004e3f11e?w=200&q=80" alt="Person on stationary exercise bike" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Stationary Bike (Upright)</span>
+          <span class="ex-target">Cardiovascular fitness, legs — no spinal compression</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Spine-safe cardio</span>
+            <span class="badge badge-sets">15–20 minutes</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Adjust the seat height so your leg is almost fully extended at the bottom of the pedal stroke — a slight bend in the knee, not fully locked out.</span></li>
+              <li><span class="num">2</span><span>Use an upright bike (not a recumbent one during Phase 1). Sit tall with a light grip on the handlebars — don't hunch forward and lean on them heavily.</span></li>
+              <li><span class="num">3</span><span>Start at low resistance. Aim for a comfortable cadence of around 60 to 80 pedal revolutions per minute.</span></li>
+              <li><span class="num">4</span><span>If you feel any back pain, check your posture first. Leaning forward excessively is the most common cause.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> The bike is excellent for disc issues because your weight is supported by the seat rather than your spine. It's one of the safest forms of cardio you can do during recovery.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="Exercise bike gym workout" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hip Flexor Stretch -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=200&q=80" alt="Kneeling lunge stretch" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Hip Flexor Stretch (Kneeling Lunge)</span>
+          <span class="ex-target">Hip flexors — tight hip flexors tilt the pelvis and worsen disc pain</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Essential stretch</span>
+            <span class="badge badge-sets">2 × 45 s each side</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Kneel on your right knee on a mat, left foot forward on the floor — like you're about to propose. Both knees roughly at 90°.</span></li>
+              <li><span class="num">2</span><span>Gently push your hips forward until you feel a stretch at the front of your right hip. Keep your torso upright — don't arch your lower back.</span></li>
+              <li><span class="num">3</span><span>Hold for 45 seconds. Breathe steadily. The stretch should be felt in the front of the kneeling hip, not in your back.</span></li>
+              <li><span class="num">4</span><span>Swap sides and repeat. Over time try to deepen the stretch slightly each session.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Most people who sit for work have chronically tight hip flexors that pull on the lower spine and increase disc pressure. This is one of the most impactful stretches you can do for lower back pain.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=400&q=80" alt="Flexibility and stretching exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- McKenzie Press-Up -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=200&q=80" alt="Person doing prone back extension" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">McKenzie Press-Up</span>
+          <span class="ex-target">Lumbar extension — specifically designed for posterior disc bulges</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Disc-specific rehab</span>
+            <span class="badge badge-sets">2 × 10 slow</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Lie face down on a mat, hands placed flat on the floor beside your shoulders — like the top of a push-up position. Rest for a moment to relax your back.</span></li>
+              <li><span class="num">2</span><span>Keeping your hips and legs completely relaxed on the floor, slowly press your upper body upward by straightening your arms. Your lower back will gently arch.</span></li>
+              <li><span class="num">3</span><span>Only go as far as feels comfortable. Your hips must stay on the floor — do not lift them. Hold for 1 to 2 seconds at the top.</span></li>
+              <li><span class="num">4</span><span>Breathe out as you go up. Lower back down gently. Repeat slowly — this is not a fast exercise.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> This was developed by physiotherapist Robin McKenzie specifically for posterior disc bulges. The backward extension can help push disc material back toward the centre over time. If it causes any leg pain at all, stop immediately and seek professional advice.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1609899537878-48600f695037?w=400&q=80" alt="Back extension rehabilitation exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 2
+  ══════════════════════════════════════ -->
+  <section id="phase2">
+    <div class="section-header">
+      <span class="phase-tag">Phase 2 — Weeks 4 to 8</span>
+      <h2>Build Strength</h2>
+      <p>Only move here when pain is consistently 0–2/10. You're adding light weights — but the spine stays protected at all times. Form is more important than load.</p>
+    </div>
+
+    <div class="day-label">Monday — Lower Body (Hip-Dominant)</div>
+
+    <!-- Hip Thrust -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&q=80" alt="Hip thrust exercise" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Hip Thrust</span>
+          <span class="ex-target">Glutes, hamstrings — the king of spine-safe lower body exercises</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">No spinal load</span>
+            <span class="badge badge-sets">4 × 12</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Sit on the floor with your upper back leaning against a bench or sturdy sofa. Feet flat on the floor, knees bent, hip-width apart.</span></li>
+              <li><span class="num">2</span><span>If using weight, rest a barbell or dumbbell across your hip crease. Start with bodyweight to learn the movement first.</span></li>
+              <li><span class="num">3</span><span>Push through your heels and squeeze your glutes hard to drive your hips upward. At the top, your torso should be parallel to the floor — shoulders to knees in a straight line.</span></li>
+              <li><span class="num">4</span><span>Hold at the top for 1 to 2 seconds, squeezing as hard as you can. Then lower slowly with control. Don't bounce at the bottom.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Unlike squats or deadlifts, the hip thrust loads the glutes without compressing the spine at all. It's arguably the most important lower body exercise you can do during disc rehab.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=400&q=80" alt="Glute and lower body training" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Romanian Deadlift -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=200&q=80" alt="Dumbbell exercise in gym" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Romanian Deadlift (Light Dumbbells)</span>
+          <span class="ex-target">Hamstrings, glutes — controlled hip hinge with flat back</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Hip hinge pattern</span>
+            <span class="badge badge-sets">3 × 10</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Stand with feet hip-width apart, holding light dumbbells (5–8 kg) in front of your thighs, palms facing you.</span></li>
+              <li><span class="num">2</span><span>Push your hips backward (not downward) as you hinge forward, letting the dumbbells slide down your thighs toward the floor. Knees have a slight bend — not locked, not squatting.</span></li>
+              <li><span class="num">3</span><span>Your back stays completely flat throughout — a natural curve, never rounded. Lower until you feel a stretch in the back of your thighs, typically around mid-shin.</span></li>
+              <li><span class="num">4</span><span>Drive your hips forward to stand back up. Squeeze glutes at the top. That's one rep.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> This is very different from a standard deadlift — it's a hip hinge, not a squat. If your back rounds at any point, the weight is too heavy or you've gone too far. Reduce range of motion until your technique is perfect.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Weight training in gym" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Tuesday — Upper Body Push</div>
+
+    <!-- Incline Press -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=200&q=80" alt="Dumbbell press on incline bench" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Incline Dumbbell Press</span>
+          <span class="ex-target">Chest, front shoulders, triceps — lying position protects the spine</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Supported position</span>
+            <span class="badge badge-sets">4 × 10</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Set an adjustable bench to 30–45°. Sit at the bottom of the bench, holding a dumbbell on each thigh.</span></li>
+              <li><span class="num">2</span><span>Use your thighs to help kick the dumbbells up to chest height as you lie back. This avoids the awkward and risky loading position of picking them up while bent forward.</span></li>
+              <li><span class="num">3</span><span>Press both dumbbells upward until arms are almost straight (soft elbow, not locked). Lower slowly back to chest level over 2–3 seconds.</span></li>
+              <li><span class="num">4</span><span>Keep your lower back in contact with the bench throughout. If it arches excessively off the pad, the weight is too heavy.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> The incline angle is preferred over flat or decline pressing for disc patients — it naturally reduces the tendency to arch the lower back during the press.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=400&q=80" alt="Upper body strength training" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Face Pull -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1534438097545-a2c22c57f2ad?w=200&q=80" alt="Cable machine exercise in gym" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Face Pull (Cable or Band)</span>
+          <span class="ex-target">Rear deltoids, rotator cuff, upper back — corrects the posture that worsens disc issues</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Posture fix</span>
+            <span class="badge badge-sets">3 × 15</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Attach a rope handle to a cable at face height, or anchor a resistance band at head height around a door frame. Stand back so there's light tension.</span></li>
+              <li><span class="num">2</span><span>Hold one end of the rope in each hand, palms facing each other. Stand with a slight lean away from the anchor point.</span></li>
+              <li><span class="num">3</span><span>Pull the rope toward your face with elbows flaring outward and upward. Aim to end with your hands beside your ears and elbows at shoulder height.</span></li>
+              <li><span class="num">4</span><span>Squeeze your shoulder blades together and hold for 1 second. Return the rope slowly — 2 to 3 seconds back.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> This is one of the most underrated exercises for back health. It strengthens the muscles that pull your shoulders back, directly countering the hunching posture that puts extra stress on lower discs every day.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=400&q=80" alt="Gym cable machine workout" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Wednesday — Core &amp; Cardio</div>
+
+    <!-- Pallof Press -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=200&q=80" alt="Resistance band core exercise" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Pallof Press</span>
+          <span class="ex-target">Anti-rotation core — trains your spine to resist twisting forces</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Spine protection</span>
+            <span class="badge badge-sets">3 × 12 each side</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Anchor a resistance band or cable at chest height. Stand sideways to the anchor, feet shoulder-width apart, holding the handle at your chest with both hands.</span></li>
+              <li><span class="num">2</span><span>Step away from the anchor until there's a good amount of tension trying to pull you sideways. Brace your core firmly.</span></li>
+              <li><span class="num">3</span><span>Press both hands straight out in front of you — resist the band trying to rotate your torso toward the anchor. Hold for 2 seconds with arms extended.</span></li>
+              <li><span class="num">4</span><span>Pull hands back to chest. That's one rep. Complete all reps, then turn around to work the other side.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Your spine is most vulnerable when it twists under load. This exercise trains your core to resist rotation — one of the most important protective patterns you can build for long-term disc health.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1600881333168-2ef49b341f30?w=400&q=80" alt="Core strength training exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Thursday — Upper Body Pull</div>
+
+    <!-- Seated Cable Row -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1534438097545-a2c22c57f2ad?w=200&q=80" alt="Seated cable row machine" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Seated Cable Row</span>
+          <span class="ex-target">Mid and upper back, biceps — seated upright position protects the spine</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Posture builder</span>
+            <span class="badge badge-sets">4 × 10</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Sit at a cable row machine. Feet on the footrests, knees slightly bent. Hold the handle with both hands.</span></li>
+              <li><span class="num">2</span><span>Sit upright — not leaning back. Pull the handle toward your lower chest/stomach, driving your elbows back along your sides.</span></li>
+              <li><span class="num">3</span><span>Squeeze your shoulder blades together when the handle reaches your torso. Hold for 1 second — really feel the mid-back squeeze.</span></li>
+              <li><span class="num">4</span><span>Slowly return to the start. Don't rock your torso forward and back — stay upright throughout. This is crucial for protecting your disc.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> The seated cable row is preferred over bent-over rows during disc rehab — no spinal loading at all. Focus on the squeeze between your shoulder blades, not just pulling with your arms.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=400&q=80" alt="Back strength training in gym" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Friday — Lower Body (Quad-Dominant)</div>
+
+    <!-- Goblet Squat -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?w=200&q=80" alt="Person holding dumbbell doing squat" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Goblet Squat</span>
+          <span class="ex-target">Quads, glutes — the safest way to squat with a disc issue</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Upright torso</span>
+            <span class="badge badge-sets">3 × 12</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Stand with feet slightly wider than shoulder-width, toes turned out slightly. Hold a single dumbbell (8–12 kg) vertically at your chest with both hands, cupping the top plate.</span></li>
+              <li><span class="num">2</span><span>Sit down and back between your heels, keeping your chest up and torso as upright as possible. The dumbbell held in front naturally helps you stay upright.</span></li>
+              <li><span class="num">3</span><span>Lower until your thighs are roughly parallel to the floor, or as low as comfortable without pain. Knees should track over your toes — not caving inward.</span></li>
+              <li><span class="num">4</span><span>Drive through your heels to stand back up. Squeeze your glutes at the top of each rep.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Holding the weight at the front naturally forces your torso upright, which reduces spinal compression dramatically compared to a barbell back squat. This is the disc-friendly squat.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=400&q=80" alt="Squat exercise with weight" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leg Press -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=200&q=80" alt="Leg press machine at gym" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Leg Press (Feet Placed High)</span>
+          <span class="ex-target">Quads, glutes — load the legs without any spinal compression</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Machine supported</span>
+            <span class="badge badge-sets">4 × 12</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Sit in the leg press machine. Place your feet HIGH on the plate — upper third — and slightly wider than shoulder-width. This shifts emphasis to glutes and reduces knee strain.</span></li>
+              <li><span class="num">2</span><span>Push the plate away by extending your legs. Do not fully lock your knees at the top of the movement.</span></li>
+              <li><span class="num">3</span><span>Slowly bend your knees to lower the plate back toward you. Stop before your lower back lifts off the seat pad — that's your depth limit.</span></li>
+              <li><span class="num">4</span><span>If your lower back rounds or peels off the pad at any point, you've gone too deep or the weight is too heavy. Both are a problem — reduce whichever is the cause.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> The leg press is one of the best heavy exercises for disc patients — the machine completely removes spinal loading. Keep your back firmly against the pad throughout every single rep.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Leg press gym exercise" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 3
+  ══════════════════════════════════════ -->
+  <section id="phase3">
+    <div class="section-header">
+      <span class="phase-tag">Phase 3 — Week 9 onwards</span>
+      <h2>Maintain &amp; Progress</h2>
+      <p>Pain is consistently minimal or gone. Increase load gradually — 5 to 10% per week maximum. Core work is non-negotiable every session. Only add the exercises below when cleared by a physiotherapist.</p>
+    </div>
+
+    <div class="day-label">Advanced additions (physio-cleared only)</div>
+
+    <!-- Trap Bar Deadlift -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=200&q=80" alt="Deadlift exercise in gym" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Trap Bar Deadlift</span>
+          <span class="ex-target">Full body strength — the most spine-friendly form of deadlifting</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Best return-to-lift</span>
+            <span class="badge badge-sets">Build slowly from light</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Step inside the trap bar (also called a hex bar). Feet hip-width apart, handles on either side of you. Bend your knees and hinge back to grip the handles.</span></li>
+              <li><span class="num">2</span><span>Flat back, chest up, shoulders back and down. Take a deep breath in and brace your core firmly before every single lift.</span></li>
+              <li><span class="num">3</span><span>Think "push the floor away" rather than "pull the bar up." Drive through the whole foot. Hips and shoulders should rise at the same rate — don't shoot your hips up first.</span></li>
+              <li><span class="num">4</span><span>Stand fully tall at the top. To lower, push hips back first then bend the knees. Controlled descent — never drop it.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> The trap bar puts the load beside your body rather than in front — this dramatically reduces shear force on the lower spine vs a conventional deadlift. It's the recommended first return-to-heavy-lifting movement for disc patients.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=400&q=80" alt="Heavy lifting strength training" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label">Non-negotiable every session — forever</div>
+
+    <!-- Child's Pose -->
+    <div class="ex-card" onclick="toggleCard(this)">
+      <div class="ex-header">
+        <div class="ex-img-wrap">
+          <img src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=200&q=80" alt="Person in child's pose yoga stretch" loading="lazy">
+        </div>
+        <div class="ex-meta">
+          <span class="ex-name">Child's Pose</span>
+          <span class="ex-target">Lumbar decompression — relieves disc pressure after every session</span>
+          <div class="ex-badges">
+            <span class="badge badge-green">Do every session</span>
+            <span class="badge badge-sets">60 second hold</span>
+          </div>
+        </div>
+        <div class="ex-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span>expand</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-body-content">
+            <p class="steps-title">How to do it</p>
+            <ul class="steps">
+              <li><span class="num">1</span><span>Kneel on a mat, then sit back toward your heels. Open your knees wide — feet together or apart, whichever feels more comfortable for your lower back.</span></li>
+              <li><span class="num">2</span><span>Fold forward and extend both arms straight out in front on the mat. Rest your forehead gently on the floor or a folded towel.</span></li>
+              <li><span class="num">3</span><span>Breathe deeply and slowly — let your lower back gently lengthen and release with each exhale. Feel the space between your vertebrae growing.</span></li>
+              <li><span class="num">4</span><span>Hold for at least 60 seconds. This is not a stretch to rush through.</span></li>
+            </ul>
+            <div class="ex-tip"><strong>Tip:</strong> Child's pose gently tractions the spine, creating space between the vertebrae and helping the disc decompress after exercise. Ending every single session this way is excellent, consistent disc care.</div>
+          </div>
+          <div class="ex-body-image">
+            <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=400&q=80" alt="Yoga rest pose stretching" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       AVOID
+  ══════════════════════════════════════ -->
+  <section id="avoid">
+    <div class="section-header">
+      <span class="phase-tag" style="background:#FDF1F1; color:#8B1A1A;">Exercises to avoid</span>
+      <h2>What Not to Do</h2>
+      <p>These movements increase pressure inside the disc (intradiscal pressure) or place dangerous shear forces on it. Avoid completely until fully healed and cleared by a medical professional.</p>
+    </div>
+    <div class="avoid-grid">
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Barbell back squat</h4>
+        <p>Heavy load placed directly on top of the spine. Creates extreme compression on the disc.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Conventional deadlift (heavy)</h4>
+        <p>Extreme shear force on the lower discs, especially when form breaks under fatigue.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Sit-ups &amp; crunches</h4>
+        <p>Spinal flexion under load — this directly worsens posterior disc bulges.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Good mornings</h4>
+        <p>Loaded forward bend with the bar on your back — creates very high disc stress.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Leg press (feet very low)</h4>
+        <p>Causes the lower back to peel off the seat pad — rounding under load on the spine.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Running</h4>
+        <p>High-impact activity — repetitive compression spikes on the disc with every footstrike.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Bent-over barbell row</h4>
+        <p>Heavy load in spinal flexion — high disc stress, especially at fatigue point.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Rotational exercises under load</h4>
+        <p>Twisting combined with compression is the highest-risk combination for disc injury.</p>
+      </div>
+      <div class="avoid-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Contact sports &amp; jumping</h4>
+        <p>Unpredictable forces, landing impact, and collision risk cannot be controlled.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       RULES
+  ══════════════════════════════════════ -->
+  <section id="rules">
+    <div class="section-header">
+      <span class="phase-tag">Every session</span>
+      <h2>Key Rules</h2>
+      <p>These habits apply at every session in every phase. They are what separate safe, productive training from accidentally making your disc worse.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-icon">📊</div>
+        <h4>Pain is your guide</h4>
+        <p>Rate pain 0–10 before, during, and after. Target maximum 2/10. Sharp, shooting, or leg pain means stop immediately.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🦴</div>
+        <h4>Neutral spine every rep</h4>
+        <p>Before any loaded movement, brace your core. Never round your lower back under load. Rounding = stop, reduce weight.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">⏱️</div>
+        <h4>Warm up every time</h4>
+        <p>5–10 min walking + cat-cow + glute bridges before any lifting. Cold discs are far more vulnerable to injury.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🏋️</div>
+        <h4>Lighter than your ego wants</h4>
+        <p>Start at 50–60% of what you'd normally lift. Build by no more than 5–10% per week. There is no prize for rushing.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">😴</div>
+        <h4>Sleep is treatment</h4>
+        <p>Discs rehydrate overnight. 7–9 hours of sleep is as important as the exercise itself during recovery.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">💧</div>
+        <h4>Stay hydrated</h4>
+        <p>Spinal discs are 70–80% water. Drink 2–3 litres per day — more on training days. Dehydration weakens discs.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🏊</div>
+        <h4>Swimming is your best friend</h4>
+        <p>Water unloads the spine almost entirely while giving a full-body workout. Add 2–3 swim sessions per week if possible.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🩺</div>
+        <h4>See a physiotherapist</h4>
+        <p>A physio can assess your specific disc level and tailor exercises exactly to you — far more precisely than any general plan.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Important medical disclaimer</strong><br>
+  This plan is for general guidance only and is not a substitute for professional medical advice. Always consult a qualified physiotherapist or sports medicine doctor before starting any exercise programme, especially with a diagnosed spinal injury. Stop any exercise that causes sharp pain, numbness, or symptoms that travel into your legs.
+</footer>
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('open');
+  }
+
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('main section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
